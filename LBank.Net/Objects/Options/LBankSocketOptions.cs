@@ -39,12 +39,18 @@ namespace LBank.Net.Objects.Options
         /// </summary>
         public SocketApiOptions SpotOptions { get; private set; } = new SocketApiOptions();
 
+        /// <summary>
+        /// V3 API options
+        /// </summary>
+        public SocketApiOptions V3Options { get; private set; } = new SocketApiOptions();
+
         internal LBankSocketOptions Set(LBankSocketOptions targetOptions)
         {
             targetOptions = base.Set<LBankSocketOptions>(targetOptions);
             targetOptions.UseV3 = UseV3;
             targetOptions.FuturesOptions = FuturesOptions.Set(targetOptions.FuturesOptions);
             targetOptions.SpotOptions = SpotOptions.Set(targetOptions.SpotOptions);
+            targetOptions.V3Options = V3Options.Set(targetOptions.V3Options);
             return targetOptions;
         }
     }

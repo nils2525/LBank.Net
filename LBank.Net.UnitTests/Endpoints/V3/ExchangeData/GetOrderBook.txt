@@ -1,0 +1,23 @@
+POST
+/api/v3/market/depth
+false
+BodyParams: {"category": "spot", "symbol": "btc_usdt", "depth": 2}
+{"code":200,"message":"Success","data":{
+  "symbol": "btc_usdt",
+  "snapshotTime": "1796071049201",
+  "bids": [{
+    "price": "58166.84",
+    "quantity": "0.332"
+  }, {
+    "price": "58166.83",
+    "quantity": "0.1"
+  }],
+  "asks": [{
+    "price": "58166.85",
+    "quantity": "1.55229"
+  }, {
+    "price": "58166.86",
+    "quantity": "0.5"
+  }],
+  "lastPrice": "58176.5"
+},"extras":null}

@@ -190,9 +190,16 @@ A Discord server is available [here](https://discord.gg/MSpeEtSY8t). For discuss
 |WebSocket Asset & Order|✓|`socketClient.SpotApi`|
 
 
+### V3 API (spot and linear perpetuals)
+|API|Supported|Location|
+|--|--:|--|
+|Market Data Endpoints|Public market data only|`restClient.V3Api.ExchangeData`|
+|WebSocket Market Data|Ticker, trades, order book|`socketClient.V3Api`|
+|Trading, Account, Private streams|X||
+
 ### Futures
 
-*Futures is not currently supported*
+*Futures trading is not currently supported*
 
 ## Support the project
 Any support is greatly appreciated.

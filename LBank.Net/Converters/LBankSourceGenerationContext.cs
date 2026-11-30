@@ -1,3 +1,4 @@
+using CryptoExchange.Net.Objects;
 using LBank.Net.Objects.Internal;
 using LBank.Net.Objects.Models;
 using System;
@@ -44,6 +45,21 @@ namespace LBank.Net.Converters
     [JsonSerializable(typeof(LBankTickerUpdateMessage))]
     [JsonSerializable(typeof(LBankOrderUpdateMessage))]
     [JsonSerializable(typeof(LBankBalanceUpdateMessage))]
+
+    [JsonSerializable(typeof(LBankV3Response<LBankV3ServerTime>))]
+    [JsonSerializable(typeof(LBankV3Response<LBankV3List<LBankV3Symbol>>))]
+    [JsonSerializable(typeof(LBankV3Response<LBankV3List<LBankV3Ticker>>))]
+    [JsonSerializable(typeof(LBankV3Response<LBankV3FullTickers>))]
+    [JsonSerializable(typeof(LBankV3Response<LBankV3OrderBook>))]
+    [JsonSerializable(typeof(LBankV3SocketRequest))]
+    [JsonSerializable(typeof(LBankV3SocketResponse))]
+    [JsonSerializable(typeof(LBankV3Heartbeat))]
+    [JsonSerializable(typeof(LBankV3SocketUpdate<LBankV3TickerUpdate>))]
+    [JsonSerializable(typeof(LBankV3SocketUpdate<LBankV3TradeUpdate>))]
+    [JsonSerializable(typeof(LBankV3SocketUpdate<LBankV3OrderBookUpdate>))]
+    [JsonSerializable(typeof(Parameters))]
+    [JsonSerializable(typeof(IDictionary<string, object>))]
+    [JsonSerializable(typeof(string[]))]
 
     [JsonSerializable(typeof(string))]
     [JsonSerializable(typeof(int?))]

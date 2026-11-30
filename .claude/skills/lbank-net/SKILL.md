@@ -11,7 +11,7 @@ Install the consumer package:
 dotnet add package LBank.Net
 ```
 
-Use `LBankRestClient.SpotApi.{ExchangeData|Account|Trading}` and `LBankSocketClient.SpotApi`. The library exposes Spot; do not invent futures or margin roots. Reuse and dispose clients, await calls, and retain successful subscriptions for unsubscribe cleanup.
+Use `LBankRestClient.SpotApi.{ExchangeData|Account|Trading}` and `LBankSocketClient.SpotApi`. Public spot and linear-perpetual market data of LBank's V3 API is on `LBankRestClient.V3Api.ExchangeData` and `LBankSocketClient.V3Api`, selected by `Category`; see [API surfaces](references/api-surfaces.md). Futures trading and margin are not implemented; do not invent those roots. Reuse and dispose clients, await calls, and retain successful subscriptions for unsubscribe cleanup.
 
 HMAC credentials are `LBankCredentials(key, secret)`; no passphrase is required. RSA XML and compatible-target PEM credentials are also supported. Public market data needs no credentials. Private streams accept an existing listen key, or null with credentials so the library acquires and maintains one.
 

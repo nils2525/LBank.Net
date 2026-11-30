@@ -6,7 +6,9 @@ using LBank.Net.Objects.Options;
 using CryptoExchange.Net.Clients;
 using Microsoft.Extensions.Options;
 using LBank.Net.Clients.SpotApi;
+using LBank.Net.Clients.V3Api;
 using LBank.Net.Interfaces.Clients.SpotApi;
+using LBank.Net.Interfaces.Clients.V3Api;
 
 namespace LBank.Net.Clients
 {
@@ -17,6 +19,8 @@ namespace LBank.Net.Clients
 
          /// <inheritdoc />
         public ILBankRestClientSpotApi SpotApi { get; }
+        /// <inheritdoc />
+        public ILBankRestClientV3Api V3Api { get; }
 
         #endregion
 
@@ -42,6 +46,7 @@ namespace LBank.Net.Clients
             Initialize(options.Value);
 
             SpotApi = AddApiClient(new LBankRestClientSpotApi(loggerFactory, httpClient, options.Value));
+            V3Api = AddApiClient(new LBankRestClientV3Api(loggerFactory, httpClient, options.Value));
         }
 
         #endregion

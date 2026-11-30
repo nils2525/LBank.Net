@@ -1,0 +1,6 @@
+POST
+/api/v3/market/time
+false
+{"code":200,"message":"Success","data":{
+  "serverTime": "1796069866722"
+},"extras":null}

@@ -52,6 +52,21 @@ namespace LBank.Net.UnitTests
         }
 
         [Test]
+        public async Task ValidateV3ExchangeDataCalls()
+        {
+            var client = new LBankRestClient(opts =>
+            {
+                opts.AutoTimestamp = false;
+            });
+            var tester = new RestRequestValidator<LBankRestClient>(client, "Endpoints/V3/ExchangeData", "https://openapi.lbank.com", IsAuthenticated);
+            await tester.ValidateAsync(client => client.V3Api.ExchangeData.GetServerTimeAsync(), "GetServerTime", skipResponseValidation: true);
+            await tester.ValidateAsync(client => client.V3Api.ExchangeData.GetSymbolsAsync(Category.Linear, "BTCUSDT"), "GetSymbols", nestedJsonProperty: "data.list");
+            await tester.ValidateAsync(client => client.V3Api.ExchangeData.GetTickersAsync(Category.Linear, ["BTCUSDT"]), "GetTickers", nestedJsonProperty: "data.list");
+            await tester.ValidateAsync(client => client.V3Api.ExchangeData.GetAllTickersAsync(Category.Linear), "GetAllTickers", nestedJsonProperty: "data");
+            await tester.ValidateAsync(client => client.V3Api.ExchangeData.GetOrderBookAsync(Category.Spot, "btc_usdt", 2), "GetOrderBook", nestedJsonProperty: "data");
+        }
+
+        [Test]
         public async Task ValidateSpotTradingCalls()
         {
             var client = new LBankRestClient(opts =>

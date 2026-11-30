@@ -65,6 +65,25 @@ namespace LBank.Net
         }
 
         /// <summary>
+        /// Format a base and quote asset to a symbol recognized by the LBank V3 API: `btc_usdt` for spot, `BTCUSDT` for linear futures
+        /// </summary>
+        /// <param name="baseAsset">Base asset</param>
+        /// <param name="quoteAsset">Quote asset</param>
+        /// <param name="tradingMode">Trading mode</param>
+        /// <param name="deliverTime">Delivery time for delivery futures</param>
+        /// <returns></returns>
+        public static string FormatV3Symbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
+        {
+            if (tradingMode == TradingMode.Spot)
+                return FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverTime);
+
+            baseAsset = AssetAliases.CommonToExchangeName(baseAsset.ToUpperInvariant());
+            quoteAsset = AssetAliases.CommonToExchangeName(quoteAsset.ToUpperInvariant());
+
+            return baseAsset.ToUpperInvariant() + quoteAsset.ToUpperInvariant();
+        }
+
+        /// <summary>
         /// Rate limiter configuration for the LBank API
         /// </summary>
         public static LBankRateLimiters RateLimiter { get; } = new LBankRateLimiters();
@@ -97,16 +116,22 @@ namespace LBank.Net
                 .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, new LimitItemTypeFilter(RateLimitItemType.Request), 200, TimeSpan.FromSeconds(10), RateLimitWindowType.Sliding));
             OrderApi = new RateLimitGate("OrderApi")
                 .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, new LimitItemTypeFilter(RateLimitItemType.Request), 500, TimeSpan.FromSeconds(10), RateLimitWindowType.Sliding));
+            // The V3 market data endpoints are limited to 10 requests per second per IP each
+            RestApiV3 = new RateLimitGate("RestApiV3")
+                .AddGuard(new RateLimitGuard(RateLimitGuard.PerEndpoint, new LimitItemTypeFilter(RateLimitItemType.Request), 10, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding));
 
             RestApi.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
             RestApi.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
             OrderApi.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
             OrderApi.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
+            RestApiV3.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
+            RestApiV3.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
         }
 
 
         internal IRateLimitGate RestApi { get; private set; }
         internal IRateLimitGate OrderApi { get; private set; }
+        internal IRateLimitGate RestApiV3 { get; private set; }
 
     }
 }

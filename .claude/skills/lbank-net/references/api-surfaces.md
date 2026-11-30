@@ -2,7 +2,31 @@
 
 ## Client roots
 
-`LBankRestClient` / `ILBankRestClient` expose `SpotApi` with `ExchangeData`, `Account`, and `Trading`. `LBankSocketClient` / `ILBankSocketClient` expose subscriptions directly on `SpotApi`. The library has no Futures, derivatives, margin, or Unified root.
+`LBankRestClient` / `ILBankRestClient` expose `SpotApi` with `ExchangeData`, `Account`, and `Trading`, and `V3Api` with `ExchangeData`. `LBankSocketClient` / `ILBankSocketClient` expose subscriptions directly on `SpotApi` and `V3Api`. `V3Api` is LBank's new unified API (in beta since 2026-11): a `Category` argument selects `Spot` or `Linear` (USDT-margined perpetuals), and only public market data is implemented. The library has no futures trading, derivatives account, or margin root.
+
+## V3 REST market data
+
+V3 hosts all markets on `https://openapi.lbank.com`. Spot symbols are lowercase `btc_usdt`; linear symbols are uppercase `BTCUSDT`.
+
+| User intent | LBank.Net member |
+|---|---|
+| Get server time | `client.V3Api.ExchangeData.GetServerTimeAsync()` |
+| Get symbol rules, steps and trading state | `client.V3Api.ExchangeData.GetSymbolsAsync(Category.Linear, "BTCUSDT")` |
+| Get tickers for up to 100 symbols | `client.V3Api.ExchangeData.GetTickersAsync(Category.Linear, ["BTCUSDT"])` |
+| Get tickers for every symbol of a category | `client.V3Api.ExchangeData.GetAllTickersAsync(Category.Spot)` |
+| Get order book snapshot | `client.V3Api.ExchangeData.GetOrderBookAsync(Category.Spot, "btc_usdt", depth: 5)` |
+
+Spot tickers carry no best bid/ask; read the order book instead. Linear quantities and volumes are base-asset amounts. The linear symbol list also contains event contracts; `GetAllTickersAsync(Category.Linear)` lists only perpetuals.
+
+## V3 WebSocket
+
+| User intent | LBank.Net member |
+|---|---|
+| Subscribe tickers | `socketClient.V3Api.SubscribeToTickerUpdatesAsync(Category.Linear, ["BTCUSDT"], handler)` |
+| Subscribe trades | `socketClient.V3Api.SubscribeToTradeUpdatesAsync(Category.Spot, ["btc_usdt"], handler)` |
+| Subscribe order book snapshots | `socketClient.V3Api.SubscribeToOrderBookUpdatesAsync(Category.Spot, ["btc_usdt"], 25, handler)` |
+
+One subscription carries 1 to 10 symbols; the server rejects larger requests although its documentation states 30. The first trade update per symbol after (re)subscribing has `SocketUpdateType.Snapshot` and replays up to 50 earlier trades. Order book depth is 25 for linear and 25, 50, 100 or 200 for spot; every update is a full snapshot of those levels.
 
 ## Spot REST market data
 

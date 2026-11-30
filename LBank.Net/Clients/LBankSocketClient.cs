@@ -5,7 +5,9 @@ using System;
 using LBank.Net.Interfaces.Clients;
 using LBank.Net.Objects.Options;
 using LBank.Net.Interfaces.Clients.SpotApi;
+using LBank.Net.Interfaces.Clients.V3Api;
 using LBank.Net.Clients.SpotApi;
+using LBank.Net.Clients.V3Api;
 
 namespace LBank.Net.Clients
 {
@@ -19,6 +21,8 @@ namespace LBank.Net.Clients
 
          /// <inheritdoc />
         public ILBankSocketClientSpotApi SpotApi { get; }
+        /// <inheritdoc />
+        public ILBankSocketClientV3Api V3Api { get; }
 
         #endregion
 
@@ -43,6 +47,7 @@ namespace LBank.Net.Clients
             Initialize(options.Value);
 
             SpotApi = AddApiClient(new LBankSocketClientSpotApi(loggerFactory, options.Value));
+            V3Api = AddApiClient(new LBankSocketClientV3Api(loggerFactory, options.Value));
         }
         #endregion
 

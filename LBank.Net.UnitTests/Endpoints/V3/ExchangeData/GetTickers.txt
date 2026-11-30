@@ -1,0 +1,27 @@
+POST
+/api/v3/market/tickers
+false
+BodyParams: {"category": "linear", "symbols": ["BTCUSDT"]}
+{"code":200,"message":"Success","data":{
+  "list": [{
+    "symbol": "BTCUSDT",
+    "indexPrice": "58031.6",
+    "markPrice": "58007.7",
+    "fundingRate": "0.00006672",
+    "lastPrice": "58003.5",
+    "highestPrice24": "60630.2",
+    "lowestPrice24": "57937.1",
+    "volume24": "4858.6698",
+    "turnover24": "288656921.3299",
+    "openPrice24": "60362.4",
+    "openInterest": "2698.3482",
+    "bid1Price": "58003.4",
+    "bid1Size": "14.5326",
+    "ask1Price": "58003.5",
+    "ask1Size": "13.1128",
+    "ts": "1796069869895",
+    "fundingRateInterval": 8,
+    "nextFundingRateTime": "1796083200000",
+    "price24hPcnt": "-0.03907896"
+  }]
+},"extras":null}

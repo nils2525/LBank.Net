@@ -32,6 +32,23 @@ namespace LBank.Net.UnitTests
             await tester.ValidateAsync<LBankTickerUpdate>((client, handler) => client.SpotApi.SubscribeToTickerUpdatesAsync("eth_usdt", handler), "Ticker", nestedJsonProperty: "tick");
         }
 
+        [Test]
+        public async Task ValidateV3Subscriptions()
+        {
+            var logger = new LoggerFactory();
+            logger.AddProvider(new TraceLoggerProvider());
+
+            var client = new LBankSocketClient(Options.Create(new LBankSocketOptions
+            {
+                OutputOriginalData = true
+            }), logger);
+
+            var tester = new SocketSubscriptionValidator<LBankSocketClient>(client, "Subscriptions/V3", "wss://openapi.lbank.com/wss/openapi/public");
+            await tester.ValidateAsync<LBankV3TickerUpdate>((client, handler) => client.V3Api.SubscribeToTickerUpdatesAsync(Enums.Category.Linear, ["BTCUSDT"], handler), "Ticker", nestedJsonProperty: "data");
+            await tester.ValidateAsync<LBankV3TradeUpdate>((client, handler) => client.V3Api.SubscribeToTradeUpdatesAsync(Enums.Category.Linear, ["BTCUSDT"], handler), "Trades", nestedJsonProperty: "data");
+            await tester.ValidateAsync<LBankV3OrderBookUpdate>((client, handler) => client.V3Api.SubscribeToOrderBookUpdatesAsync(Enums.Category.Spot, ["eth_usdt"], 25, handler), "OrderBook", nestedJsonProperty: "data");
+        }
+
         [TestCase]
         public async Task ValidateConcurrentSpotSubscriptions()
         {

@@ -34,11 +34,17 @@ namespace LBank.Net.Objects.Options
         /// </summary>
         public RestApiOptions SpotOptions { get; private set; } = new RestApiOptions();
 
+        /// <summary>
+        /// V3 API options
+        /// </summary>
+        public RestApiOptions V3Options { get; private set; } = new RestApiOptions();
+
         internal LBankRestOptions Set(LBankRestOptions targetOptions)
         {
             targetOptions = base.Set<LBankRestOptions>(targetOptions);
             targetOptions.FuturesOptions = FuturesOptions.Set(targetOptions.FuturesOptions);
             targetOptions.SpotOptions = SpotOptions.Set(targetOptions.SpotOptions);
+            targetOptions.V3Options = V3Options.Set(targetOptions.V3Options);
             return targetOptions;
         }
     }
