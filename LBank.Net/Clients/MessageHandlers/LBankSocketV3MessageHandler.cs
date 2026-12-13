@@ -34,6 +34,16 @@ namespace LBank.Net.Clients.MessageHandlers
                 TypeIdentifierCallback = x => x.FieldValue("op") + x.FieldValue("tid"),
             },
 
+            // Some per-pair rejections put op beside tid instead of inside data. Route them
+            // before the channel update below, even when tps echoes the entire batch.
+            new MessageTypeDefinition {
+                Fields = [
+                    new PropertyFieldReference("op").WithEqualConstraint("sub"),
+                    new PropertyFieldReference("tid"),
+                ],
+                TypeIdentifierCallback = x => "sub" + x.FieldValue("tid"),
+            },
+
             // Unsubscribe confirmation, sent without request id
             new MessageTypeDefinition {
                 Fields = [
